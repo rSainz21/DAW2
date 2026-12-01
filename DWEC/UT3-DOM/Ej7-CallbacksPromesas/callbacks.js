@@ -25,7 +25,7 @@ async function buscarProducto(id, callback){
     },2000);
 }
 
-buscarProducto(6, (resolve,reject) => {
+buscarProducto(1, (resolve,reject) => {
     if(resolve){
         console.log('Resultado: ', resolve);
   } else {
@@ -45,7 +45,10 @@ async function comprobarStock(producto, cantidad) {
 
 async function registrarCompra(producto, cantidad){
     setTimeout(() => {
-        let comprado;
+        producto.stock-=cantidad;
+
+        let importeTotal=producto.precio*cantidad;
+        
 
     },2000);
 }
