@@ -1,0 +1,15 @@
+{
+    "name": "daw219/biblioteca",
+    "autoload": {
+        "psr-4": {
+            "Daw219\\Biblioteca\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Roberto Sainz Arjona",
+            "email": "sainz.arjona.roberto@gmail.com"
+        }
+    ],
+    "require": {}
+}
