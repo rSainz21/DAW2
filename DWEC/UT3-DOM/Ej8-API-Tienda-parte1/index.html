@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tienda online</title>
+    <link rel="icon" href="data:,">   
+    <link rel="stylesheet" href="css/estilos.css"> 
+</head>
+<body>
+    <!-- Los menús son estáticos. JavaScript muestra las opciones de cada usuario. -->
+    <header id="cabecera">
+        <nav id="navegacion" aria-label="Navegación de la tienda">
+            <ul id="menu-publico">
+                <li><button id="btn-catalogo" type="button">Catálogo de productos</button></li>
+            </ul>
+            <ul id="menu-cliente" hidden>
+                <li><button id="btn-mis-pedidos" type="button">Mis pedidos</button></li>
+            </ul>
+            <ul id="menu-admin" hidden>
+                <li><button id="btn-admin-productos" type="button">Administrar productos</button></li>
+                <li><button id="btn-admin-usuarios" type="button">Administrar usuarios</button></li>
+                <li><button id="btn-admin-pedidos" type="button">Administrar pedidos</button></li>
+            </ul>
+        </nav>
+        <div id="usuario">
+            <ul id="usuario-anonimo">
+                <li><button id="btn-registro" type="button">Registrarse</button></li>
+                <li><button id="btn-login" type="button">Iniciar sesión</button></li>
+            </ul>
+            <ul id="usuario-autenticado" hidden>
+                <li id="datos-usuario"></li>
+                <li><button id="btn-perfil" type="button">Mis datos</button></li>
+                <li><button id="btn-logout" type="button">Cerrar sesión</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="informacion" aria-label="Información">
+        <p id="texto-informacion" aria-live="polite"></p>
+        <button id="btn-limpiar" type="button">Limpiar</button>
+    </section>
+
+    <main id="contenido"></main>
+    
+    <script src="js/negocio.js"></script>
+</body>
+</html>
