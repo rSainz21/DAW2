@@ -1,0 +1,269 @@
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #2f5142;
+    background-color: #f3f5f4;
+}
+
+h2 {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #a9bbb2;
+}
+
+
+header {
+    padding: 40px 20px;
+
+    background-color: #2f5142;
+    color: white;
+
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 15px;
+    font-size: 38px;
+}
+
+
+main {
+    padding: 35px 20px;
+}
+
+.galeria {
+    width: 100%;
+    max-width: 1050px;
+
+    margin: 0 auto;
+    padding: 25px;
+
+    background-color: white;
+
+    border-radius: 14px;
+
+    box-shadow: 0 4px 12px #ccc;
+}
+
+.contenedor-galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+figure {
+    padding: 20px 15px;
+
+    background-color: #edf3ef;
+
+    border: 1px solid #cfdcd5;
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+figure img {
+    display: block;
+
+    width: 180px;
+    height: 180px;
+    max-width: 100%;
+
+    margin: 0 auto 15px;
+
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+figcaption {
+    font-weight: bold;
+}
+
+.carga{
+
+    padding-top: 30px;
+    padding-bottom: 30px;
+    display: flex ;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #f3f5f4;
+}
+
+.spinner {
+    width: 100px;
+    height: 100px;
+    background-color: #0084ff;
+    border: 8px solid red;
+    border-top-color: green;
+    border-bottom-color: rgb(255, 135, 229);
+    border-left-color: yellow;
+    border-radius: 50%;
+}
+
+.spinner {
+    animation-name: girar;
+    animation-duration: 0.5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+@keyframes girar {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animacion-escala {
+    animation: escalar 0.5s ease-in-out infinite;
+}
+
+@keyframes escalar {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(3.5);
+    }
+
+    50% {
+        color: red;
+    }
+
+    75% {
+        transform: scale(0.5);
+    }
+
+    75% {
+        color: green;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+
+.animacion-opacidad {
+    animation-name: aparecer;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-delay: 1s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.1;
+    }
+}
+
+
+
+.animacion-rotacion {
+    animation: balancear 0.5s ease-in-out infinite;
+}
+
+@keyframes balancear {
+    0% {
+        transform: rotate(-15deg);
+    }
+
+    50% {
+        transform: rotate(98deg);
+    }
+
+    100% {
+        transform: rotate(-56deg);
+    }
+}
+
+
+
+.animacion-borde {
+    animation: cambiar-borde 1s ease-in 0.5s infinite alternate;
+}
+
+@keyframes cambiar-borde {
+    from {
+        border-radius: 100%;
+    }
+
+    to {
+        border-radius: 0;
+    }
+}
+
+.boton {
+    display: block;
+    width: 220px;
+
+    margin: 30px auto 5px;
+    padding: 14px 20px;
+
+    background-color: #2f5142;
+    color: white;
+
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+
+    border-radius: 8px;
+
+    /* Cada propiedad con una duración distinta */
+    transition: background-color 0.6s, transform 0.2s, box-shadow 0.4s;
+}
+
+.boton:hover {
+    background-color: #5b9a73;
+
+    transform: scale(1.08);
+
+    box-shadow: 0 6px 14px #8a9a92;
+}
+
+
+
+footer {
+    padding: 25px;
+
+    background-color: #2f5142;
+    color: white;
+
+    text-align: center;
+}
+
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 900px) {
+    .contenedor-galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .contenedor-galeria {
+        grid-template-columns: 1fr;
+    }
+}
