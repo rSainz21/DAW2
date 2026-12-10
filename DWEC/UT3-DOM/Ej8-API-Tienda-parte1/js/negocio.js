@@ -5,6 +5,9 @@ export async function obtenerProductos() {
     try{
         
         let url=`${url_base}/productos`;
+        if(categoria!==''){
+            url=`${url}?categoria=${categoria}`;
+        }
         const response=await fetch(url);
         if(!response.ok){
             throw new Error(`Error http: ${response.status}`);
@@ -16,6 +19,11 @@ export async function obtenerProductos() {
 
         console.error('Error al realizar la solicitud: ', error.message);
     }
+}
+
+export async function obtenerProducto(productoId){
+    let respuesta=await fetch(`${url_base}/productos/${productoId}`);
+    return await respuesta.json();
 }
 
 obtenerProductos();
