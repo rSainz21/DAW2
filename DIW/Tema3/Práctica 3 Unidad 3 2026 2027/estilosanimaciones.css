@@ -8,6 +8,7 @@
 
 
 body {
+    min-height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
     color: #2f5142;
     background-color: #f3f5f4;
@@ -100,22 +101,17 @@ figcaption {
 }
 
 .spinner {
-    width: 100px;
-    height: 100px;
-    background-color: #0084ff;
+    width: 60px;
+    height: 60px;
+
     border: 8px solid red;
     border-top-color: green;
     border-bottom-color: rgb(255, 135, 229);
     border-left-color: yellow;
     border-radius: 50%;
+    animation: girar 1s linear infinite;
 }
 
-.spinner {
-    animation-name: girar;
-    animation-duration: 0.5s;
-    animation-iteration-count: infinite;
-    animation-timing-function: linear;
-}
 
 @keyframes girar {
     from {
@@ -128,7 +124,7 @@ figcaption {
 }
 
 .animacion-escala {
-    animation: escalar 0.5s ease-in-out infinite;
+    animation: escalar 2s ease-in-out infinite;
 }
 
 @keyframes escalar {
@@ -161,9 +157,9 @@ figcaption {
 
 .animacion-opacidad {
     animation-name: aparecer;
-    animation-duration: 0.5s;
+    animation-duration: 1ms;
     animation-timing-function: linear;
-    animation-delay: 1s;
+    animation-delay: 0s;
     animation-iteration-count: infinite;
     animation-direction: alternate;
 }
@@ -181,7 +177,7 @@ figcaption {
 
 
 .animacion-rotacion {
-    animation: balancear 0.5s ease-in-out infinite;
+    animation: balancear 1s ease-in-out infinite alternate;
 }
 
 @keyframes balancear {
@@ -194,7 +190,7 @@ figcaption {
     }
 
     100% {
-        transform: rotate(-56deg);
+        transform: rotate(-280deg);
     }
 }
 

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de preferencias</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="controles.css">
+</head>
+
+<body>
+  <main>
+    <h1>Configuración de preferencias</h1>
+    <p>Personaliza el funcionamiento de tu aplicación.</p>
+    <form method="get" action="index.html">
+      <fieldset>
+        <legend>01 Perfil</legend>
+        <label for="nombre">Nombre (obligatorio)</label>
+        <input class="campo" id="nombre" name="nombre" type="text" required minlength="4" maxlength="24"
+          placeholder="Ej. Alba Norte">
+        <label for="contrasena">Contraseña (obligatorio)</label>
+        <input type="password" class="campo" id="contrasena" name="contrasena" minlength="8" required>
+        <label for="correo">Correo de notificaciones</label>
+        <input class="campo" id="correo" name="correo" type="email" required>
+        <label for="telefono">Telefono (opcional)</label>
+        <input type="tel" class="campo" id="telefono" name="telefono" pattern="[0-9]{9}" title="9 numeros">
+        <label for="fecha">Fecha de nacimiento (opcional)</label>
+        <input type="date" class="campo" id="fecha" name="fecha">
+        <label for="nacionalidad">Nacionalidad (obligatorio)</label>
+        <select class="campo" id="nacionalidad" name="nacionalidad">
+          <option value="espanol" selected>Español</option>
+          <option value="ingles">Ingles</option>
+          <option value="frances">Frances</option>
+        </select>
+        <div>
+          <label for="codigo">Identificador</label>
+          <input class="campo" id="codigo" name="codigo" type="text" value="USR-2026" readonly>
+        </div>
+
+        <div>
+          <label for="promocion">Codigo promocional no disponible</label>
+          <select class="campo" id="promocion" name="promocion" disabled>
+            <option value="estandar">Estándar</option>
+          </select>
+        </div>
+
+      </fieldset>
+      <fieldset>
+        <legend>¿Como nos has conocido?</legend>
+        <div class="opciones">
+          <label><input type="radio" name="tema" value="internet"><span>Internet</span></label>
+          <label><input type="radio" name="tema" value="familiar o amigo"><span>Familiar o amigo</span></label>
+          <label><input type="radio" name="tema" value="publicidad" checked><span>publicidad</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Que idioma hablas?</legend>
+        <div class="opciones">
+          <label><input type="checkbox" name="idiomas" value="español" selected><span>Español</span></label>
+          <label><input type="checkbox" name="idiomas" value="ingles"><span>Ingles</span></label>
+          <label><input type="checkbox" name="idiomas" value="frances" checked><span>Frances</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Preferencias</legend>
+        <div>
+          <label for="color">Color de acento</label>
+          <input id="color" name="color" type="color" value="#805a32">
+        </div>
+        <label for="descripcion">Descripcion personal (maximo 200 caracteres)</label>
+        <textarea class="campo" id="descripcion" name="descripcion" rows="2"></textarea>
+      </fieldset>
+      <div class="acciones">
+        <button type="submit">Confirmar</button>
+        <button type="reset">Restablecer</button>
+      </div>
+    </form>
+  </main>
+</body>
+
+</html>

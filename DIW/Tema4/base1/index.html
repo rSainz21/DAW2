@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de preferencias</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="controles.css">
+</head>
+<body>
+<main>
+  <h1>Configuración de preferencias</h1>
+  <p>Personaliza el funcionamiento de tu aplicación.</p>
+  <form method="get" action="index.html">
+    <fieldset>
+      <legend>01  Perfil</legend>
+      <label for="nombre">Nombre visible</label>
+      <input class="campo" id="nombre" name="nombre" type="text" required minlength="4" maxlength="24" placeholder="Ej. Alba Norte">
+      <label for="correo">Correo de notificaciones</label>
+      <input class="campo" id="correo" name="correo" type="email" required>
+      <label for="alias">Alias de acceso (opcional)</label>
+      <input class="campo" id="alias" name="alias" type="text" pattern="[A-Za-z0-9]{3,12}" title="Entre 3 y 12 caracteres ">
+    </fieldset>
+    <fieldset>
+      <legend>02  Apariencia</legend>
+      <fieldset class="grupo">
+        <legend>Tema de la aplicación</legend>
+        <div class="opciones">
+          <label><input type="radio" name="tema" value="claro" checked><span>Claro</span></label>
+          <label><input type="radio" name="tema" value="oscuro"><span>Oscuro</span></label>
+          <label><input type="radio" name="tema" value="auto"><span>Automático</span></label>
+        </div>
+      </fieldset>
+      <div class="pareja">
+        <div><label for="tam">Tamaño de fuente (px)</label>
+          <input class="campo" id="tam" name="tam" type="number" min="12" max="24" step="2" value="16" required></div>
+        <div><label for="acento">Color de acento</label>
+          <input id="acento" name="acento" type="color" value="#805a32"></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>03  Notificaciones</legend>
+      <div class="opciones">
+        <label><input type="checkbox" name="avisos" value="novedades"><span>Novedades</span></label>
+        <label><input type="checkbox" name="avisos" value="recordatorios"><span>Recordatorios</span></label>
+        <label><input type="checkbox" name="avisos" value="promociones" checked><span>Promociones</span></label>
+      </div>
+      <label for="frecuencia">Frecuencia</label>
+      <select class="campo" id="frecuencia" name="frecuencia">
+        <option value="diaria">Diaria</option>
+        <option value="semanal" selected>Semanal</option>
+      </select>
+      <label for="notas">Observaciones</label>
+      <textarea class="campo" id="notas" name="notas" rows="2"></textarea>
+    </fieldset>
+    <fieldset>
+      <legend>04  Información del sistema</legend>
+      <div class="pareja">
+        <div><label for="codigo">Identificador</label>
+          <input class="campo" id="codigo" name="codigo" type="text" value="USR-2026" readonly></div>
+        <div><label for="licencia">Tipo de licencia</label>
+          <select class="campo" id="licencia" name="licencia" disabled><option value="estandar">Estándar</option></select></div>
+      </div>
+    </fieldset>
+    <div class="acciones">
+      <button type="reset">Restablecer</button>
+      <button type="submit">Guardar preferencias</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>
