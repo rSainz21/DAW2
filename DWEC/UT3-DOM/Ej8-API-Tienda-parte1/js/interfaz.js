@@ -1,5 +1,5 @@
 'use strict';
-import { obtenerProductos, obtenerProducto } from "./negocio";
+import { obtenerProductos, obtenerProducto, registrarUsuarioAsync } from "./negocio";
 
 function mostrarInformacion(mensaje) {
     document.getElementById('texto-informacion').textContent = mensaje;
