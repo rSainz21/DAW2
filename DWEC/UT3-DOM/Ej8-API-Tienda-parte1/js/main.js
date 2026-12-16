@@ -1,3 +1,3 @@
-import { iniciarInterfaz } from "./interfaz";
+import { iniciarInterfaz } from "./interfaz.js";
 
 iniciarInterfaz();

@@ -1,0 +1,225 @@
+/* Estilos comunes para la cabecera, los listados y los formularios de la SPA. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #242b34;
+    background: #fff;
+    font: 1rem / 1.5 system-ui, sans-serif;
+}
+
+h1,
+h2,
+p {
+    margin: 0 0 0.75rem;
+}
+
+h1 {
+    font-size: 1.5rem;
+}
+
+h2 {
+    font-size: 1.125rem;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#cabecera,
+#navegacion,
+#cabecera ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+#cabecera {
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #aeb9c7;
+    background: #eaf0f6;
+}
+
+#cabecera ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#datos-usuario {
+    font-weight: bold;
+}
+
+#informacion,
+#contenido {
+    width: calc(100% - 2rem);
+    max-width: 72rem;
+    margin: 1rem auto;
+}
+
+#informacion {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #aeb9c7;
+    background: #f5f7fa;
+}
+
+#texto-informacion {
+    flex: 1;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    min-width: 80px;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #718094;
+    border-radius: 4px;
+    color: inherit;
+    background: #fff;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #eaf0f6;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+section > button + button,
+form > button + button {
+    margin-left: 8px;
+}
+
+/* Cada fila tiene el mismo ancho y las celdas equivalentes comparten medidas. */
+.tabla {
+    display: flex;
+    flex-direction: column;
+    overflow-x: auto;
+    margin-block: 0.75rem;
+    border: 1px solid #aeb9c7;
+}
+
+.fila {
+    display: flex;
+    align-items: center;
+    min-width: 29rem;
+    padding: 0.35rem 0.5rem;
+}
+
+.fila + .fila {
+    border-top: 1px solid #d7dfe9;
+}
+
+.tabla > .fila:first-child {
+    font-weight: bold;
+    background: #eaf0f6;
+}
+
+.fila > div {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 0.35rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fila > div:has(> button) {
+    display: flex;
+    gap: 8px;
+}
+
+#tabla-catalogo .fila > div:last-child,
+#tabla-pedidos .fila > div:last-child,
+#tabla-lineas-borrador .fila > div:last-child,
+#tabla-pedidos-admin .fila > div:last-child {
+    flex: 0 0 8rem;
+}
+
+#tabla-productos-admin .fila > div:last-child {
+    flex: 0 0 12rem;
+}
+
+#tabla-lineas-pedido .fila > div:last-child {
+    flex: 0 0 15rem;
+}
+
+#tabla-usuarios-admin .fila > div:last-child {
+    flex: 0 0 18rem;
+}
+
+#tabla-pedidos .fila,
+#tabla-pedidos-admin .fila,
+#tabla-lineas-admin .fila {
+    min-width: 41rem;
+}
+
+#tabla-productos-admin .fila {
+    min-width: 47rem;
+}
+
+#tabla-lineas-borrador .fila,
+#tabla-lineas-pedido .fila {
+    min-width: 51rem;
+}
+
+#tabla-usuarios-admin .fila {
+    min-width: 58rem;
+}
+
+.fila input,
+.fila select {
+    width: 100%;
+    min-width: 0;
+    padding: 4px;
+}
+
+/* Los controles de las líneas conservan sus propios estilos dentro del formulario. */
+form > label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+form > input:not([type="checkbox"]),
+form > select,
+form > textarea {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 12px;
+    padding: 8px;
+    border: 1px solid #718094;
+    border-radius: 4px;
+}
+
+form > input[type="checkbox"] {
+    display: block;
+    margin: 0 0 12px;
+}
+
+form > textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+form > input[readonly],
+form > textarea[readonly] {
+    background: #eef1f4;
+}
