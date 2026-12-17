@@ -1,5 +1,9 @@
 'use strict';
-import { obtenerProductosAsync, obtenerProductoAsync, registrarUsuarioAsync, haySesion, obtenerUsuarioActual, iniciarSesionAsync, cerrarSesionAsync} from "./negocio.js";
+import {
+    obtenerProductosAsync, obtenerProductoAsync, registrarUsuarioAsync, haySesion,
+    obtenerUsuarioActual, iniciarSesionAsync, cerrarSesionAsync, recuperarSesionAsync,
+    obtenerPerfilAsync, modificarPerfilAsync
+} from "./negocio.js";
 //Repaso numero 3 para el examen - Eventos, navegacion y DOM
 //------------VARIABLES---------------
 const contenido = document.getElementById('contenido');
@@ -9,9 +13,16 @@ const CAMPOS_REGISTRO = {
     username: { texto: 'Nombre de usuario', tipo: 'text', obligatorio: true },
     password: { texto: 'Contraseña', tipo: 'password', obligatorio: true },
     nombre: { texto: 'Nombre', tipo: 'text', obligatorio: true },
-    email: {texto: 'Correo electrónico', tipo: 'email', obligatorio: true},
-    telefono: {texto: 'Teléfono', tipo: 'tel', obligatorio: false},
-    direccion: {texto: 'Dirección', tipo: 'text', obligatorio: false}
+    email: { texto: 'Correo electrónico', tipo: 'email', obligatorio: true },
+    telefono: { texto: 'Teléfono', tipo: 'tel', obligatorio: false },
+    direccion: { texto: 'Dirección', tipo: 'text', obligatorio: false }
+};
+
+const CAMPOS_PERFIL={
+    nombre: 'text',
+    email: 'email',
+    telefono: 'tel',
+    direccion: 'text'
 };
 
 //muestras de los mensajes de informacion en el recuadro
@@ -25,36 +36,36 @@ function limpiarInformacion() {
 }
 
 //Recoge los datos del forumario y los envia al server
-async function enviarRegistro(){
-    let usuario={};
-    for(let campo in CAMPOS_REGISTRO){
-        usuario[campo]=document.getElementById(`registro-${campo}`).value;
+async function enviarRegistro() {
+    let usuario = {};
+    for (let campo in CAMPOS_REGISTRO) {
+        usuario[campo] = document.getElementById(`registro-${campo}`).value;
     }
-    try{
-        let creado=await registrarUsuarioAsync(usuario);
+    try {
+        let creado = await registrarUsuarioAsync(usuario);
         mostrarInformacion(`Usuario "${creado.username}" registrado correctamente`);
         mostrarCatalogo('');
-    }catch(error){
+    } catch (error) {
         mostrarInformacion(error.message);
     }
 }
 
-function mostrarRegistro(){
-    let campos='';
-    for(let campo in CAMPOS_REGISTRO){
-        let datos=CAMPOS_REGISTRO[campo];
-        let asterisco='';
-        let obligatorio='';
-        if(datos.obligatorio){
-            asterisco=' *';
-            obligatorio='required';
+function mostrarRegistro() {
+    let campos = '';
+    for (let campo in CAMPOS_REGISTRO) {
+        let datos = CAMPOS_REGISTRO[campo];
+        let asterisco = '';
+        let obligatorio = '';
+        if (datos.obligatorio) {
+            asterisco = ' *';
+            obligatorio = 'required';
         }
-        campos+=`
+        campos += `
         <label for="registro-${campo}">${datos.texto}${asterisco}</label>
         <input id="registro-${campo}" type="${datos.tipo}" ${obligatorio}>`;
     }
 
-    contenido.innerHTML=`
+    contenido.innerHTML = `
     <h1>Registro de usuario</h1>
     <form id="form-registro">
         ${campos}
@@ -64,7 +75,7 @@ function mostrarRegistro(){
 
     document.getElementById('btn-cancelar').addEventListener('click', () => mostrarCatalogo(''));
     //al enviar que no se recargue la pagina que se manden los datos
-    document.getElementById('form-registro').addEventListener('submit', (evento)=>{
+    document.getElementById('form-registro').addEventListener('submit', (evento) => {
         evento.preventDefault();
         enviarRegistro();
     });
@@ -163,35 +174,35 @@ async function mostrarProducto(productoId) {
     }
 }
 
-function actualizarCabecera(){
-    let autenticado=haySesion();
+function actualizarCabecera() {
+    let autenticado = haySesion();
 
-    document.getElementById('usuario-anonimo').hidden=autenticado;
-    document.getElementById('usuario-autenticado').hidden=!autenticado;
-    document.getElementById('menu-cliente').hidden=!autenticado;
+    document.getElementById('usuario-anonimo').hidden = autenticado;
+    document.getElementById('usuario-autenticado').hidden = !autenticado;
+    document.getElementById('menu-cliente').hidden = !autenticado;
 
-    if(autenticado){
-        document.getElementById('datos-usuario').textContent=obtenerUsuarioActual().nombre;
-    }else{
-        document.getElementById('datos-usuario').textContent='';
+    if (autenticado) {
+        document.getElementById('datos-usuario').textContent = obtenerUsuarioActual().nombre;
+    } else {
+        document.getElementById('datos-usuario').textContent = '';
     }
 }
 
-async function enviarLogin(){
-    let username=document.getElementById('login-username').value;
-    let password=document.getElementById('login-password').value;
-    try{
-        let usuario=await iniciarSesionAsync(username, password);
+async function enviarLogin() {
+    let username = document.getElementById('login-username').value;
+    let password = document.getElementById('login-password').value;
+    try {
+        let usuario = await iniciarSesionAsync(username, password);
         actualizarCabecera();
         mostrarInformacion(`Bienvenido, ${usuario.nombre}`);
         mostrarCatalogo('');
-    }catch(error){
+    } catch (error) {
         mostrarInformacion(error.message);
     }
 }
 
-function mostrarLogin(){
-    contenido.innerHTML=`
+function mostrarLogin() {
+    contenido.innerHTML = `
     <h1>Iniciar sesion</h1>
     <form id="form-login">
         <label for="login-username">Nombre de usuario *</label>
@@ -202,33 +213,54 @@ function mostrarLogin(){
         <button type="button" id="btn-cancelar">Cancelar</button>
     </form>`;
 
-    document.getElementById('btn-cancelar').addEventListener('click', ()=> mostrarCatalogo(''));
-    document.getElementById('form-login').addEventListener('submit', (evento)=>{
+    document.getElementById('btn-cancelar').addEventListener('click', () => mostrarCatalogo(''));
+    document.getElementById('form-login').addEventListener('submit', (evento) => {
         evento.preventDefault();
         enviarLogin();
     });
 }
 
-async function cerrarSesion(){
-    try{
+async function cerrarSesion() {
+    try {
         await cerrarSesionAsync();
         mostrarInformacion('Sesion cerrado');
-    }catch(error){
+    } catch (error) {
         mostrarInformacion(error.message);
     }
     actualizarCabecera();
     mostrarCatalogo('');
 }
 
+async function guardarPerfil(){
+    let datosPerfil={};
+    for (let campo in CAMPOS_PERFIL){
+        datosPerfil[campo]=document.getElementById(`perfil-${campo}`).value;
+    }
+    try{
+        await modificarPerfilAsync(datosPerfil);
+        actualizarCabecera();
+        mostrarInformacion('Datos guardaos corretamente');
+    }catch(error){
+        mostrarInformacion(error.message);
+        actualizarCabecera('');
+    }
+}
+
+
 //----------ARRANQUE DE LA APP-----------------
 
-export function iniciarInterfaz() {
+export async function iniciarInterfaz() {
     document.getElementById('btn-limpiar').addEventListener('click', limpiarInformacion);
     document.getElementById('btn-catalogo').addEventListener('click', () => mostrarCatalogo(''));
     document.getElementById('btn-registro').addEventListener('click', mostrarRegistro);
     document.getElementById('btn-login').addEventListener('click', mostrarLogin);
     document.getElementById('btn-logout').addEventListener('click', cerrarSesion);
 
+    try {
+        await recuperarSesionAsync();
+    } catch (error) {
+        mostrarInformacion(error.message);
+    }
     actualizarCabecera();
     //vista del catalogo al arrancar
     mostrarCatalogo('');

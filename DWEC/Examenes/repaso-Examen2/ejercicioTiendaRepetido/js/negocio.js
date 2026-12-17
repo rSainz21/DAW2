@@ -95,6 +95,14 @@ function guardarSesion(nuevoToken, nuevoUsuario){
     sessionStorage.setItem('usuario',JSON.stringify(usuarioActual));
 }
 
+function cargarSesion(){
+    token=sessionStorage.getItem('token');
+    let textoUsuario=sessionStorage.getItem('usuario');
+    if(textoUsuario!==null){
+        usuarioActual=JSON.parse(textoUsuario);
+    }
+}
+
 function borrarSesion(){
     token=null;
     usuarioActual=null;
@@ -145,6 +153,24 @@ export async function cerrarSesionAsync(){
         throw error;
     }
     borrarSesion();
+}
+
+export async function obtenerPerfilAsync(){
+    return await peticionAsync('GET','/usuarios/me');
+}
+
+export async function recuperarSesionAsync(){
+    cargarSesion();
+    if(token!==null){
+        await obtenerPerfilAsync();
+    }
+}
+
+export async function modificarPerfilAsync(datosPerfil){
+    let usuario=await peticionAsync('PUT', '/usuarios/me', datosPerfil);
+    usuarioActual.nombre=usuario.nombre;
+    guardarSesion(token, usuarioActual);
+    return usuario;
 }
 
 
