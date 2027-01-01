@@ -1,0 +1,93 @@
+* { 
+  box-sizing: border-box; 
+}
+
+body { 
+  margin: 0; 
+  font-family: system-ui, sans-serif;
+  background: #eef4f5; 
+  color: #18384b; 
+}
+
+header, footer { 
+  background: #18384b; 
+  color: white; 
+  padding: 18px; 
+}
+
+header h1 { 
+  margin: 0; 
+}
+
+main { 
+  max-width: 760px; 
+  margin: auto; 
+  padding: 20px; 
+}
+
+section { 
+  background: white; 
+  padding: 20px; 
+  margin-bottom: 20px;
+  border-radius: 10px; 
+}
+
+.pista { 
+  max-width: 300px; 
+  min-height: 60px; 
+  padding: 10px;
+  background: #e0edf1; 
+  border-radius: 8px; 
+  overflow: hidden; 
+}
+
+.bola { 
+  width: 40px; 
+  height: 40px; 
+  background: #17648a;
+  border-radius: 50%; 
+}
+
+.aviso { 
+  display: inline-block; 
+  padding: 14px; 
+  background: #dcebe6;
+  color: #18384b; 
+  border-radius: 8px;
+ }
+
+.tarjeta { 
+  max-width: 320px; 
+  background: #e0edf1;
+  padding: 20px; 
+  border-radius: 8px; 
+}
+
+.escenario { 
+  min-height: 120px; 
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  background: #eef4f5; 
+  border-radius: 8px; 
+  overflow: hidden; 
+}
+
+.notificacion { 
+  width: 235px; 
+  height: 72px;
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+  background-color: #244b68; 
+  color: white; 
+  border-radius: 10px;
+  overflow: hidden; 
+  white-space: nowrap; 
+}
+
+.mensaje { 
+  font-weight: bold; 
+}
+
+/* Añadir aquí las animaciones. */
