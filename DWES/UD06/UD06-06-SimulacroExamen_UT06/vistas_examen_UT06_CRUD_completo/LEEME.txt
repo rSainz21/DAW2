@@ -1,0 +1,3 @@
+Plantillas Blade del examen UT06 (Restaurante, CRUD completo de platos).
+Copia la carpeta "resources" dentro de la raiz de tu proyecto Laravel,
+fusionando con la carpeta resources existente. No modifiques las plantillas.
