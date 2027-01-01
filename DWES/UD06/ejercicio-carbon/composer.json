@@ -1,7 +1,0 @@
-{
-    "name": "alumno/ejercicio-composer",
-    "description": "composer ejercicio",
-    "require": {
-        "nesbot/carbon": "^3.15"
-    }
-}
