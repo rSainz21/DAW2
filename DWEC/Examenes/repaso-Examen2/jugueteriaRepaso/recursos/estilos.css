@@ -1,0 +1,181 @@
+:root {
+    --verde: #234537;
+    --borde: 1px solid #d5ddd6;
+    font-family: system-ui, sans-serif;
+    color: #242d28;
+    background: #f6f7f4;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body, h1, h2 {
+    margin: 0;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding: 1.25rem max(1rem, calc((100% - 72rem) / 2));
+    color: white;
+    background: var(--verde);
+}
+
+.cabecera h1 {
+    font-size: 1.4rem;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+nav a {
+    color: inherit;
+    text-underline-offset: 0.25em;
+}
+
+#principal, .barra-informacion {
+    width: min(100% - 2rem, 72rem);
+    margin-inline: auto;
+}
+
+#principal {
+    margin-block: 1.5rem;
+}
+
+.barra-informacion {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.barra-informacion button {
+    align-self: center;
+}
+
+#informacion, .tabla, form {
+    border: var(--borde);
+    border-radius: 0.5rem;
+    background: white;
+}
+
+#informacion {
+    flex: 1;
+    overflow-wrap: anywhere;
+    padding: 0.4rem 0.75rem;
+    white-space: pre-line;
+}
+
+/* La tabla se desplaza horizontalmente en pantallas estrechas. */
+.tabla {
+    overflow-x: auto;
+}
+
+.tabla > button {
+    margin: 1rem;
+}
+
+.fila {
+    display: flex;
+    min-width: 49rem;
+    border-top: var(--borde);
+    align-items: center;
+}
+
+[data-entidad="elfos"] .fila {
+    min-width: 38rem;
+}
+
+[data-entidad="juguetes"] .fila {
+    min-width: 55rem;
+}
+
+.fila > div {
+    flex: 1;
+    min-width: 0;
+    padding: 0.65rem 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+[data-entidad="juguetes"] .fila > div:nth-child(2) {
+    flex-grow: 2;
+}
+
+.fila > div:last-child {
+    display: flex;
+    flex: 0 0 10.5rem;
+    gap: 0.5rem;
+}
+
+.fila:not([data-entidad-id]) {
+    font-weight: 700;
+    color: var(--verde);
+    background: #d6e7dc;
+}
+
+form {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+    padding: 1.25rem;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+button, form input:where(:not([type="checkbox"])), form select, form textarea {
+    border: 1px solid #849187;
+    border-radius: 0.3rem;
+    color: inherit;
+    background: white;
+}
+
+form input:not([type="checkbox"], [type="submit"]), form select, form textarea {
+    width: 100%;
+    padding: 0.5rem;
+}
+
+form textarea {
+    min-height: 5rem;
+    resize: vertical;
+}
+
+form > div:has(> button, > input[type="submit"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+button, input[type="submit"] {
+    padding: 0.4rem 0.65rem;
+    cursor: pointer;
+}
+
+[type="submit"], button[data-accion="crear"] {
+    border-color: var(--verde);
+    color: white;
+    background: var(--verde);
+}
+
+button[data-accion="eliminar"] {
+    border-color: #b27874;
+    color: #852c28;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.65;
+}
